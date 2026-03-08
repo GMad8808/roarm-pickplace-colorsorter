@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="pickplace_world">
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Table -->
+    <model name="table">
+      <static>true</static>
+      <pose>0.3 0 0 0 0 0</pose>
+      <link name="table_link">
+        <collision name="table_collision">
+          <geometry><box><size>0.6 0.6 0.02</size></box></geometry>
+          <pose>0 0 0.72 0 0 0</pose>
+        </collision>
+        <visual name="table_visual">
+          <geometry><box><size>0.6 0.6 0.02</size></box></geometry>
+          <pose>0 0 0.72 0 0 0</pose>
+          <material><ambient>0.6 0.4 0.2 1</ambient><diffuse>0.6 0.4 0.2 1</diffuse></material>
+        </visual>
+        <collision name="leg1_collision"><geometry><cylinder><radius>0.02</radius><length>0.72</length></cylinder></geometry><pose>0.27 0.27 0.36 0 0 0</pose></collision>
+        <visual name="leg1_visual"><geometry><cylinder><radius>0.02</radius><length>0.72</length></cylinder></geometry><pose>0.27 0.27 0.36 0 0 0</pose><material><ambient>0.4 0.2 0.1 1</ambient></material></visual>
+        <collision name="leg2_collision"><geometry><cylinder><radius>0.02</radius><length>0.72</length></cylinder></geometry><pose>-0.27 0.27 0.36 0 0 0</pose></collision>
+        <visual name="leg2_visual"><geometry><cylinder><radius>0.02</radius><length>0.72</length></cylinder></geometry><pose>-0.27 0.27 0.36 0 0 0</pose><material><ambient>0.4 0.2 0.1 1</ambient></material></visual>
+        <collision name="leg3_collision"><geometry><cylinder><radius>0.02</radius><length>0.72</length></cylinder></geometry><pose>0.27 -0.27 0.36 0 0 0</pose></collision>
+        <visual name="leg3_visual"><geometry><cylinder><radius>0.02</radius><length>0.72</length></cylinder></geometry><pose>0.27 -0.27 0.36 0 0 0</pose><material><ambient>0.4 0.2 0.1 1</ambient></material></visual>
+        <collision name="leg4_collision"><geometry><cylinder><radius>0.02</radius><length>0.72</length></cylinder></geometry><pose>-0.27 -0.27 0.36 0 0 0</pose></collision>
+        <visual name="leg4_visual"><geometry><cylinder><radius>0.02</radius><length>0.72</length></cylinder></geometry><pose>-0.27 -0.27 0.36 0 0 0</pose><material><ambient>0.4 0.2 0.1 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Red cylinder -->
+    <model name="red_cylinder">
+      <pose>0.25 0.1 0.76 0 0 0</pose>
+      <link name="red_cylinder_link">
+        <inertial><mass>0.1</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz></inertia></inertial>
+        <collision name="collision"><geometry><cylinder><radius>0.025</radius><length>0.05</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.025</radius><length>0.05</length></cylinder></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Green cylinder -->
+    <model name="green_cylinder">
+      <pose>0.25 0.0 0.76 0 0 0</pose>
+      <link name="green_cylinder_link">
+        <inertial><mass>0.1</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz></inertia></inertial>
+        <collision name="collision"><geometry><cylinder><radius>0.025</radius><length>0.05</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.025</radius><length>0.05</length></cylinder></geometry>
+          <material><ambient>0 1 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Blue cylinder -->
+    <model name="blue_cylinder">
+      <pose>0.25 -0.1 0.76 0 0 0</pose>
+      <link name="blue_cylinder_link">
+        <inertial><mass>0.1</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz></inertia></inertial>
+        <collision name="collision"><geometry><cylinder><radius>0.025</radius><length>0.05</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.025</radius><length>0.05</length></cylinder></geometry>
+          <material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Sorting bin - Red -->
+    <model name="bin_red">
+      <static>true</static>
+      <pose>0.15 0.35 0.73 0 0 0</pose>
+      <link name="bin_red_link">
+        <visual name="visual"><geometry><box><size>0.1 0.1 0.04</size></box></geometry>
+          <material><ambient>0.8 0.2 0.2 1</ambient><diffuse>0.8 0.2 0.2 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 0.1 0.04</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- Sorting bin - Green -->
+    <model name="bin_green">
+      <static>true</static>
+      <pose>0.25 0.35 0.73 0 0 0</pose>
+      <link name="bin_green_link">
+        <visual name="visual"><geometry><box><size>0.1 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.8 0.2 1</ambient><diffuse>0.2 0.8 0.2 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 0.1 0.04</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- Sorting bin - Blue -->
+    <model name="bin_blue">
+      <static>true</static>
+      <pose>0.35 0.35 0.73 0 0 0</pose>
+      <link name="bin_blue_link">
+        <visual name="visual"><geometry><box><size>0.1 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.2 0.8 1</ambient><diffuse>0.2 0.2 0.8 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 0.1 0.04</size></box></geometry></collision>
+      </link>
+    </model>
+
+  </world>
+</sdf>
